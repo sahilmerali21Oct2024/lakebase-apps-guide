@@ -1,0 +1,39 @@
+# Standard Databricks App config with Lakebase
+# Copy this and customize for your app
+
+command:
+  - "python"
+  - "-m"
+  - "uvicorn"
+  - "app:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+
+# OAuth scopes for On-Behalf-Of user auth
+# Only include what your app needs
+user_api_scopes:
+  - sql              # Query SQL Warehouses
+  - files.files      # Read/write UC Volumes
+  # - dashboards.genie  # Uncomment if using Genie API
+
+# Databricks resources the app depends on
+resources:
+  - name: sql_warehouse
+    sql_warehouse:
+      id: "<warehouse-id>"
+      permission: CAN_USE
+
+  - name: app_db
+    database:
+      project: "<lakebase-project-name>"
+      database: "<database-name>"
+      permission: READ_WRITE
+
+# Environment variables
+env:
+  - name: APP_NAME
+    value: "my-app"
+  - name: LOG_LEVEL
+    value: "INFO"

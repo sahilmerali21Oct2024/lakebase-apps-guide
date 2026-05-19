@@ -1,0 +1,60 @@
+# Multi-environment DAB config template for Databricks Apps + Lakebase
+# Copy and customize with your workspace URLs and SP IDs
+
+bundle:
+  name: my-app
+
+targets:
+  dev:
+    workspace:
+      host: ${DEV_WORKSPACE_URL}
+    resources:
+      apps:
+        my-app:
+          source_code_path: .
+          config:
+            command:
+              - python
+              - -m
+              - uvicorn
+              - app:app
+              - --host
+              - "0.0.0.0"
+              - --port
+              - "8000"
+
+  test:
+    workspace:
+      host: ${TEST_WORKSPACE_URL}
+    resources:
+      apps:
+        my-app:
+          source_code_path: .
+          config:
+            command:
+              - python
+              - -m
+              - uvicorn
+              - app:app
+              - --host
+              - "0.0.0.0"
+              - --port
+              - "8000"
+
+  prod:
+    workspace:
+      host: ${PROD_WORKSPACE_URL}
+    resources:
+      apps:
+        my-app:
+          source_code_path: .
+          config:
+            command:
+              - python
+              - -m
+              - uvicorn
+              - app:app
+              - --host
+              - "0.0.0.0"
+              - --port
+              - "8000"
